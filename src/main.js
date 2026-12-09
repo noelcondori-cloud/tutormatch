@@ -67,7 +67,7 @@ function aviso(mensaje, tipo = '') {
 }
 
 const SIN_SERVIDOR = API_EN_SUPABASE
-  ? 'La API de TutorMatch (Edge Function "api" de Supabase) no respondió. ¿Ya la desplegaste? Ver GUIA-CONFIGURACION.md, paso 6.'
+  ? 'La API de TutorMatch (Edge Function "api" de Supabase) no respondió. Intenta de nuevo en unos minutos o avisa al administrador.'
   : 'La página no está abierta desde el servidor de TutorMatch. En la terminal de VS Code ejecuta npm run local y entra a http://localhost:3000. No uses Live Server ni abras el index.html con doble clic.';
 async function api(metodo, url, cuerpo) {
   let r;

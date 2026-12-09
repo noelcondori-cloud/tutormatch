@@ -11,7 +11,7 @@
 | 🗓️ **Presentación** | Viernes 11 de diciembre de 2026 |
 | 🌐 **Web** | `https://<usuario>.github.io/tutormatch/` (se completa al publicar, ver la guía, paso 7) |
 
-Documentación adicional: **[Guía de configuración paso a paso](GUIA-CONFIGURACION.md)** · [Historias de usuario](docs/historias-usuario.md) · [Guía de la defensa](docs/defensa.md) · **[Acciones del sistema en cada momento](docs/acciones-del-sistema.md)**
+Documentación adicional: **[Manual de usuario (Word)](docs/Manual_de_usuario_TutorMatch.docx)** · [Historias de usuario](docs/historias-usuario.md) · **[Acciones del sistema en cada momento](docs/acciones-del-sistema.md)**
 
 ---
 
@@ -107,7 +107,7 @@ Principios aplicados:
 
 ```
 TutorMatch/
-├── README.md · GUIA-CONFIGURACION.md
+├── README.md
 ├── package.json                    comandos npm (bd, mongo, local, funcion:desplegar…)
 ├── .env.example                    plantilla del .env (claves de Supabase y MongoDB Atlas)
 ├── index.html · vite.config.js     la página (Vite)
@@ -130,7 +130,7 @@ TutorMatch/
 ├── base_de_datos/mongodb/          colecciones, datos y consultas (.js)
 ├── .github/workflows/deploy.yml    publica la página en GitHub Pages
 ├── proyecto_por_etapas/            entregables de las etapas 1 a 4 (con diagramas)
-└── docs/                           historias de usuario, acciones y guía de la defensa
+└── docs/                           manual de usuario, historias de usuario y acciones del sistema
 ```
 
 ## 5. Las 4 etapas del proyecto
@@ -212,7 +212,7 @@ Como en teatro-ucb, toda la base está en **un archivo**: [`supabase/schema.sql`
 
 ## 9. Instalación
 
-Paso a paso: **[GUIA-CONFIGURACION.md](GUIA-CONFIGURACION.md)**. Versión corta, en la terminal de VS Code (Windows):
+En la terminal de VS Code (Windows):
 
 1. Crear el proyecto en Supabase y el clúster gratis en MongoDB Atlas, y copiar sus datos en el archivo `.env`.
 2. Instalar las dependencias:
