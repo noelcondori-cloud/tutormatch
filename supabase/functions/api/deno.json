@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "hono": "npm:hono@4.13.24",
+    "hono/cors": "npm:hono@4.13.24/cors",
+    "pg": "npm:pg@8.13.1",
+    "mongodb": "npm:mongodb@6.12.0"
+  }
+}

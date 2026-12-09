@@ -1,0 +1,146 @@
+erDiagram
+    DIM_FECHA ||--o{ FACT_SESION : "fecha"
+    DIM_HORA ||--o{ FACT_SESION : "hora"
+    DIM_PERIODO ||--o{ FACT_SESION : "periodo"
+    DIM_TUTOR ||--o{ FACT_SESION : "dicta"
+    DIM_MATERIA ||--o{ FACT_SESION : "de"
+    DIM_AULA ||--o{ FACT_SESION : "en"
+
+    DIM_ESTUDIANTE ||--o{ FACT_VALORACION : "valora"
+    DIM_TUTOR ||--o{ FACT_VALORACION : "es valorado"
+    DIM_MATERIA ||--o{ FACT_VALORACION : "en la materia"
+    DIM_FECHA ||--o{ FACT_VALORACION : "fecha"
+    DIM_PERIODO ||--o{ FACT_VALORACION : "periodo"
+
+    DIM_ESTUDIANTE ||--o{ FACT_SOLICITUD : "pide"
+    DIM_TUTOR ||--o{ FACT_SOLICITUD : "recibe"
+    DIM_MATERIA ||--o{ FACT_SOLICITUD : "de"
+    DIM_FECHA ||--o{ FACT_SOLICITUD : "fecha"
+    DIM_HORA ||--o{ FACT_SOLICITUD : "hora pedida"
+    DIM_PERIODO ||--o{ FACT_SOLICITUD : "periodo"
+
+    DIM_ESTUDIANTE ||--o{ FACT_PENALIZACION : "penalizado"
+    DIM_TIPO_PENALIZACION ||--o{ FACT_PENALIZACION : "tipo"
+    DIM_FECHA ||--o{ FACT_PENALIZACION : "fecha"
+    DIM_PERIODO ||--o{ FACT_PENALIZACION : "periodo"
+
+    DIM_ESTUDIANTE ||--o{ FACT_BUSQUEDA : "busca"
+    DIM_MATERIA ||--o{ FACT_BUSQUEDA : "materia buscada"
+    DIM_FECHA ||--o{ FACT_BUSQUEDA : "fecha"
+    DIM_PERIODO ||--o{ FACT_BUSQUEDA : "periodo"
+
+    DIM_AULA ||--o{ FACT_HORARIO_LIBRE : "libre"
+    DIM_PERIODO ||--o{ FACT_HORARIO_LIBRE : "periodo"
+
+    FACT_SESION {
+        int id_sesion PK
+        int sk_fecha FK
+        int sk_hora FK
+        int sk_periodo FK
+        int sk_tutor FK
+        int sk_materia FK
+        int sk_aula FK
+        string tipo
+        string estado
+        decimal horas_dictadas
+        int inscritos
+        int asistentes
+        int inasistentes
+        decimal ocupacion_cupo
+    }
+    FACT_VALORACION {
+        int id_sesion PK
+        int sk_estudiante PK
+        int sk_tutor FK
+        int sk_materia FK
+        int dominio_tema
+        int claridad
+        int puntualidad
+        decimal puntuacion
+    }
+    FACT_SOLICITUD {
+        int id_solicitud PK
+        int sk_estudiante FK
+        int sk_tutor FK
+        int sk_materia FK
+        string estado
+        boolean hubo_contrapropuesta
+        decimal horas_respuesta
+        int aceptada
+    }
+    FACT_PENALIZACION {
+        int id_penalizacion PK
+        int sk_estudiante FK
+        int sk_tipo FK
+        string rol
+        string estado
+        int gravedad
+        int puntos_vigentes
+    }
+    FACT_BUSQUEDA {
+        string id_busqueda PK "viene de MongoDB"
+        int sk_estudiante FK
+        int sk_materia FK
+        int total_resultados
+        int sin_resultado
+        int con_solicitud
+    }
+    FACT_HORARIO_LIBRE {
+        int sk_aula PK
+        int sk_periodo PK
+        int dia_semana PK
+        decimal horas_periodo
+    }
+    DIM_FECHA {
+        int sk_fecha PK
+        date fecha
+        string etiqueta_mes
+        string nombre_dia
+        string periodo
+        int semana_periodo
+    }
+    DIM_HORA {
+        int sk_hora PK
+        string etiqueta
+        string franja
+    }
+    DIM_PERIODO {
+        int sk_periodo PK
+        string periodo
+        string nombre
+        int semanas
+    }
+    DIM_TUTOR {
+        int sk_tutor PK
+        string nombre
+        string carrera
+        string estado
+        int creditos
+    }
+    DIM_ESTUDIANTE {
+        int sk_estudiante PK
+        string nombre
+        string carrera
+        string nivel
+        string rango_indice
+    }
+    DIM_MATERIA {
+        int sk_materia PK
+        string sigla
+        string nombre
+        string area
+        boolean es_critica
+    }
+    DIM_AULA {
+        int sk_aula PK
+        string codigo
+        string edificio
+        int capacidad
+        string tipo
+    }
+    DIM_TIPO_PENALIZACION {
+        int sk_tipo PK
+        string nombre
+        int gravedad
+        int puntos
+    }

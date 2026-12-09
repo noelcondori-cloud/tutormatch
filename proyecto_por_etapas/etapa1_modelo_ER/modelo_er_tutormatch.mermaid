@@ -1,0 +1,209 @@
+erDiagram
+    FACULTAD ||--o{ CARRERA : "agrupa"
+    CARRERA ||--o{ ESTUDIANTE : "cursa"
+    CARRERA ||--o{ PLAN_ESTUDIO : "define"
+    MATERIA ||--o{ PLAN_ESTUDIO : "pertenece"
+    PERIODO_ACADEMICO ||--o{ HISTORIAL_ACADEMICO : "en"
+    MATERIA ||--o{ HISTORIAL_ACADEMICO : "califica"
+    EDIFICIO ||--o{ AULA : "contiene"
+    AULA ||--o{ HORARIO_AULA_LIBRE : "libre en"
+    PERIODO_ACADEMICO ||--o{ HORARIO_AULA_LIBRE : "vigente en"
+
+    USUARIO ||--o{ USUARIO_ROL : "tiene"
+    ROL ||--o{ USUARIO_ROL : "asignado"
+    USUARIO ||--o| ESTUDIANTE : "es"
+    USUARIO ||--o| ADMINISTRADOR : "es"
+    ESTUDIANTE ||--o| TUTOR : "se habilita"
+
+    ESTUDIANTE ||--o{ HISTORIAL_ACADEMICO : "registra"
+    ADMINISTRADOR ||--o{ HISTORIAL_ACADEMICO : "encargado carga"
+    TUTOR ||--o{ TUTOR_MATERIA : "dicta"
+    HISTORIAL_ACADEMICO ||--o| TUTOR_MATERIA : "respalda"
+    ADMINISTRADOR |o--o{ TUTOR_MATERIA : "encargado valida"
+
+    TUTOR ||--o{ DISPONIBILIDAD : "publica horas libres"
+    DISPONIBILIDAD ||--o{ SOLICITUD_TUTORIA : "elegida por estudiante"
+    ADMINISTRADOR ||--o{ HORARIO_AULA_LIBRE : "registra desde PDF"
+    ESTUDIANTE ||--o{ SOLICITUD_TUTORIA : "envia"
+    TUTOR_MATERIA ||--o{ SOLICITUD_TUTORIA : "recibe"
+    TUTOR_MATERIA ||--o{ SESION : "imparte"
+    AULA ||--o{ SESION : "alberga"
+
+    SESION ||--o{ INSCRIPCION_SESION : "tiene"
+    ESTUDIANTE ||--o{ INSCRIPCION_SESION : "asiste"
+    SOLICITUD_TUTORIA |o--o| INSCRIPCION_SESION : "genera"
+
+    SESION ||--o{ CANCELACION : "sufre"
+    ESTUDIANTE ||--o{ CANCELACION : "realiza"
+    ADMINISTRADOR |o--o{ CANCELACION : "aprueba justificacion"
+    INSCRIPCION_SESION ||--o| VALORACION : "origina"
+
+    TIPO_PENALIZACION ||--o{ PENALIZACION : "clasifica"
+    ESTUDIANTE ||--o{ PENALIZACION : "recibe"
+    SESION |o--o{ PENALIZACION : "motiva"
+    CANCELACION |o--o| PENALIZACION : "genera"
+    ADMINISTRADOR |o--o{ PENALIZACION : "anula"
+
+    ESTUDIANTE ||--o{ CONFLICTO_INTERES : "afectado"
+    TUTOR ||--o{ CONFLICTO_INTERES : "afectado"
+    ADMINISTRADOR ||--o{ CONFLICTO_INTERES : "registra"
+    USUARIO ||--o{ REPORTE : "denuncia / es denunciado"
+    ADMINISTRADOR |o--o{ REPORTE : "resuelve"
+    SESION |o--o{ REPORTE : "motiva"
+    ADMINISTRADOR ||--o{ BITACORA_ADMIN : "registra acciones"
+
+    FACULTAD { smallint id_facultad PK
+        varchar nombre UK }
+    CARRERA { smallint id_carrera PK
+        varchar nombre UK
+        smallint id_facultad FK }
+    MATERIA { smallint id_materia PK
+        varchar sigla UK
+        varchar nombre
+        boolean es_critica
+        boolean es_taller_grado
+        boolean activa }
+    PLAN_ESTUDIO { smallint id_carrera PK, FK
+        smallint id_materia PK, FK
+        smallint semestre }
+    PERIODO_ACADEMICO { smallint id_periodo PK
+        smallint gestion
+        smallint numero
+        date fecha_inicio
+        date fecha_fin }
+    EDIFICIO { smallint id_edificio PK
+        varchar nombre UK }
+    AULA { smallint id_aula PK
+        varchar codigo UK
+        smallint id_edificio FK
+        smallint piso
+        smallint capacidad
+        tipo_aula tipo
+        boolean habilitada }
+    HORARIO_AULA_LIBRE { integer id_horario_libre PK
+        smallint id_aula FK
+        smallint id_periodo FK
+        smallint dia_semana
+        time hora_inicio
+        time hora_fin
+        integer id_admin_registro FK }
+    PARAMETRO { varchar clave PK
+        numeric valor
+        varchar descripcion }
+    TIPO_PENALIZACION { smallint id_tipo_penalizacion PK
+        varchar codigo UK
+        varchar nombre
+        smallint gravedad "1 a 5"
+        smallint puntos "calculada"
+        boolean activo }
+    ROL { smallint id_rol PK
+        varchar nombre UK
+        varchar descripcion }
+    USUARIO { integer id_usuario PK
+        varchar codigo_universitario UK
+        varchar nombres
+        varchar apellido_paterno
+        varchar apellido_materno
+        varchar correo_institucional UK
+        varchar telefono
+        varchar contrasena_hash
+        estado_usuario estado
+        timestamp fecha_registro }
+    USUARIO_ROL { integer id_usuario PK, FK
+        smallint id_rol PK, FK
+        timestamp fecha_asignacion }
+    ESTUDIANTE { integer id_estudiante PK, FK
+        smallint id_carrera FK
+        smallint semestre_actual
+        numeric indice_confiabilidad }
+    ADMINISTRADOR { integer id_administrador PK, FK
+        varchar cargo
+        date fecha_designacion }
+    TUTOR { integer id_tutor PK, FK
+        text biografia
+        date fecha_alta
+        numeric total_horas_dictadas
+        estado_tutor estado }
+    HISTORIAL_ACADEMICO { integer id_historial PK
+        integer id_estudiante FK
+        smallint id_materia FK
+        smallint id_periodo FK
+        numeric nota_final
+        boolean habilita_tutoria "calculada"
+        integer id_encargado_carga FK }
+    TUTOR_MATERIA { integer id_tutor PK, FK
+        smallint id_materia PK
+        integer id_historial FK, UK
+        estado_validacion estado_validacion
+        integer id_encargado_validador FK
+        timestamp fecha_validacion
+        numeric calificacion_promedio
+        integer total_valoraciones }
+    DISPONIBILIDAD { integer id_disponibilidad PK
+        integer id_tutor FK
+        smallint dia_semana
+        time hora_inicio
+        time hora_fin
+        boolean activo }
+    SOLICITUD_TUTORIA { integer id_solicitud PK
+        integer id_estudiante FK
+        integer id_tutor FK
+        smallint id_materia FK
+        integer id_disponibilidad FK
+        timestamp fecha_hora_propuesta
+        timestamp fecha_hora_contrapropuesta
+        smallint duracion_min
+        tipo_sesion tipo
+        estado_solicitud estado }
+    SESION { integer id_sesion PK
+        integer id_tutor FK
+        smallint id_materia FK
+        smallint id_aula FK
+        timestamp fecha_hora_inicio
+        smallint duracion_min
+        timestamp fecha_hora_fin "calculada"
+        tipo_sesion tipo
+        smallint cupo_maximo
+        estado_sesion estado }
+    INSCRIPCION_SESION { integer id_sesion PK, FK
+        integer id_estudiante PK, FK
+        integer id_solicitud FK, UK
+        estado_inscripcion estado }
+    CANCELACION { integer id_cancelacion PK
+        integer id_sesion FK
+        integer id_usuario FK
+        tipo_justificacion justificacion
+        boolean justificacion_aprobada
+        integer id_admin_aprobador FK }
+    PENALIZACION { integer id_penalizacion PK
+        integer id_estudiante FK
+        smallint id_tipo_penalizacion FK
+        integer id_sesion FK
+        integer id_cancelacion FK, UK
+        timestamp fecha
+        estado_penalizacion estado
+        integer id_admin_anulacion FK }
+    VALORACION { integer id_sesion PK, FK
+        integer id_estudiante PK, FK
+        smallint dominio_tema
+        smallint claridad
+        smallint puntualidad
+        numeric puntuacion "calculada"
+        varchar comentario }
+    CONFLICTO_INTERES { integer id_estudiante PK, FK
+        integer id_tutor PK, FK
+        tipo_conflicto tipo
+        integer id_admin_registro FK }
+    REPORTE { integer id_reporte PK
+        integer id_denunciante FK
+        integer id_denunciado FK
+        integer id_sesion FK
+        motivo_reporte motivo
+        estado_reporte estado
+        integer id_admin FK }
+    BITACORA_ADMIN { bigint id_bitacora PK
+        integer id_administrador FK
+        varchar accion
+        varchar tabla_afectada
+        varchar id_registro
+        timestamp fecha }

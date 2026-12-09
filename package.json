@@ -1,0 +1,31 @@
+{
+  "name": "tutormatch",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TutorMatch - tutorias entre pares UCB. Web: Supabase (PostgreSQL + Auth + Edge Functions) + MongoDB Atlas",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "bd": "node scripts/bd.js",
+    "mongo": "node scripts/mongo.js",
+    "mongo:consultas": "node scripts/mongo.js --consultas",
+    "supabase:login": "supabase login",
+    "funcion:secretos": "node scripts/funcion.js secretos",
+    "funcion:desplegar": "node scripts/funcion.js desplegar",
+    "local": "vite build --mode compu && node scripts/api-local.js",
+    "local:sin-internet": "vite build --mode sin-internet && node scripts/api-local.js --sin-internet"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^1.14.1",
+    "hono": "^4.7.7",
+    "mongodb": "6.12.0",
+    "pg": "8.13.1",
+    "supabase": "^2.22.6",
+    "vite": "^6.3.5"
+  }
+}
