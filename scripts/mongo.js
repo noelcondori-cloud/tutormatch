@@ -20,7 +20,7 @@ const archivos = process.argv.includes('--consultas')
   : ['01_colecciones_tutormatch.js', '02_datos_tutormatch.js'];
 
 console.log(`MongoDB: ${uri.replace(/\/\/[^@]*@/, '//***@')}`);
-const r = spawnSync('mongosh', [uri, '--quiet', ...archivos.map((a) => path.join(carpeta, a))], { stdio: 'inherit', shell: process.platform === 'win32' });
+const r = spawnSync('mongosh', [uri, '--quiet', ...archivos.map((a) => path.join(carpeta, a))], { stdio: 'inherit' }); // sin shell: cmd.exe cortaria la URI en cada "&" y las rutas con espacios
 if (r.error && r.error.code === 'ENOENT') {
   console.error('\n*** No se encontro mongosh. Instalalo (GUIA-CONFIGURACION.md, paso 1) y abre una terminal nueva. ***\n');
   process.exit(1);

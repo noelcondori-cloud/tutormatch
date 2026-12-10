@@ -415,5 +415,5 @@ try {
     tipo: "PDF", titulo: "Sin archivo", etiquetas: [], fecha: new Date(), descargas: 0 });
   print("ERROR: se acepto un documento invalido");
 } catch (e) {
-  print("OK: MongoDB rechazo el documento invalido (" + e.codeName + ")");
+  print("OK: MongoDB rechazo el documento invalido (" + (e.codeName || (e.code === 121 ? "DocumentValidationFailure" : e.code || e.message)) + ")");
 }
