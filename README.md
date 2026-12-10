@@ -11,7 +11,7 @@
 | 🗓️ **Presentación** | Viernes 11 de diciembre de 2026 |
 | 🌐 **Web** | `https://<usuario>.github.io/tutormatch/` (se completa al publicar, ver la guía, paso 7) |
 
-Documentación adicional: **[Manual de usuario (Word)](docs/Manual_de_usuario_TutorMatch.docx)** · [Historias de usuario](docs/historias-usuario.md) · **[Acciones del sistema en cada momento](docs/acciones-del-sistema.md)**
+Documentación adicional: **[Manual de usuario (Word)](docs/Manual_de_usuario_TutorMatch.docx)** · **[Manual técnico (Word)](docs/Manual_tecnico_TutorMatch.docx)** · [Historias de usuario](docs/historias-usuario.md) · **[Acciones del sistema en cada momento](docs/acciones-del-sistema.md)**
 
 ---
 
@@ -130,7 +130,7 @@ TutorMatch/
 ├── base_de_datos/mongodb/          colecciones, datos y consultas (.js)
 ├── .github/workflows/deploy.yml    publica la página en GitHub Pages
 ├── proyecto_por_etapas/            entregables de las etapas 1 a 4 (con diagramas)
-└── docs/                           manual de usuario, historias de usuario y acciones del sistema
+└── docs/                           manuales de usuario y técnico, historias de usuario y acciones del sistema
 ```
 
 ## 5. Las 4 etapas del proyecto
