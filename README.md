@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| 🧑‍🏫 **Docente** | [nombre del docente] |
-| 👥 **Equipo** | Noel Fernando Condori Quispe · [compañeros] |
+| 🧑‍🏫 **Docente** | Ing. Henry Luis Miranda Ordoñez · hmiranda@ucb.edu.bo |
+| 👥 **Equipo** | Noel Fernando Condori Quispe · Gabriela Quenta Ticona · Jonathan Rodrigo Mercado Requis · Roger Pinto Marca |
 | 🗓️ **Presentación** | Viernes 11 de diciembre de 2026 |
-| 🌐 **Web** | `https://<usuario>.github.io/tutormatch/` (se completa al publicar, ver la guía, paso 7) |
+| 🌐 **Web** | https://noelcondori-cloud.github.io/tutormatch/ |
 
 Documentación adicional: **[Manual de usuario (Word)](docs/Manual_de_usuario_TutorMatch.docx)** · **[Manual técnico (Word)](docs/Manual_tecnico_TutorMatch.docx)** · [Historias de usuario](docs/historias-usuario.md) · **[Acciones del sistema en cada momento](docs/acciones-del-sistema.md)**
 
