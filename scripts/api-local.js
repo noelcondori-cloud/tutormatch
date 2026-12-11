@@ -1,8 +1,8 @@
 /* =====================================================================
-   TUTORMATCH - La API en tu compu (Node.js), sin desplegar nada.
+   TUTORMATCH - La API en local (Node.js), sin desplegar.
      npm run local               pagina + API en http://localhost:3000,
                                  con Supabase (base y Auth) y MongoDB Atlas
-     npm run local:sin-internet  igual, pero con el PostgreSQL de tu compu
+     npm run local:sin-internet  igual, pero con el PostgreSQL local
                                  (LOCAL_DATABASE_URL) y MongoDB local
    Es el MISMO codigo que la Edge Function (supabase/functions/_shared/app.js).
    ===================================================================== */

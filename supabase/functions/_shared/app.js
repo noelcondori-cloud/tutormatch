@@ -4,7 +4,7 @@
 
    Este archivo corre en DOS lugares sin cambios:
      - En la nube: Supabase Edge Function "api" (Deno)  -> supabase/functions/api/index.ts
-     - En tu compu: Node.js (npm run local)              -> scripts/api-local.js
+     - En local: Node.js (npm run local)                 -> scripts/api-local.js
 
    - PostgreSQL (Supabase): todas las reglas del negocio. La API NO repite
      validaciones: llama a los procedimientos y funciones (sp_*, fn_*) y

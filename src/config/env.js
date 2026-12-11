@@ -1,6 +1,6 @@
 /**
  * Variables de entorno (Vite solo expone las que empiezan con VITE_).
- * Se copian en el archivo .env (ver .env.example y GUIA-CONFIGURACION.md).
+ * Se definen en el archivo .env (plantilla: .env.example).
  */
 const leer = (nombre) => String(import.meta.env[nombre] ?? '').trim();
 

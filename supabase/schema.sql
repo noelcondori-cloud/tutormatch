@@ -2,24 +2,17 @@
 --  TUTORMATCH · Base de datos completa para Supabase
 --  Base de Datos II (SIS-221) · UCB "San Pablo", La Paz
 --
---  Como usarlo:
---    1. Crea un proyecto nuevo en https://supabase.com
---    2. Abre  SQL Editor -> New query, pega TODO este archivo y pulsa RUN.
---       (o en la terminal:  npm run bd)
---    3. Se puede ejecutar varias veces: cada vez BORRA los datos de
---       TutorMatch y la vuelve a crear limpia. OJO: tambien borra las
---       cuentas que el equipo creo (tendran que registrarse de nuevo).
+--  Ejecucion: SQL Editor de Supabase o npm run bd. Es idempotente: borra
+--  y vuelve a crear los esquemas de TutorMatch, incluidas las cuentas.
 --
---  Crea: esquema tutormatch (28 tablas en 3FN, 25 triggers, procedimientos
---  sp_*, funciones fn_*, vistas), datos de ejemplo y 4 semestres de
---  historia, el Datawarehouse (etl, bronce, plata, oro), la tarea de
---  pg_cron cada 5 minutos. Los usuarios de ejemplo quedan SOLO como
+--  Contenido: esquema tutormatch (28 tablas en 3FN, 25 triggers,
+--  procedimientos sp_*, funciones fn_*, vistas), datos de ejemplo y 4
+--  semestres de historia, el Datawarehouse (etl, bronce, plata, oro) y la
+--  tarea de pg_cron cada 5 minutos. Los usuarios de ejemplo son solo
 --  historial. Los estudiantes se registran en la pagina; el administrador
---  se crea aqui, en el SQL Editor (ver sp_crear_administrador, parte 9):
---      CALL tutormatch.sp_crear_administrador('correo@ucb.edu.bo',
---           'Nombres', 'Apellido', 'ADM-001', 'ClaveInicial1');
+--  se crea con sp_crear_administrador (parte 9).
 --
---  Todo corre en UNA transaccion: si algo falla, no queda nada a medias.
+--  Todo corre en una transaccion: si algo falla, no se aplica nada.
 -- =====================================================================
 
 -- Sin limite de tiempo: el script tarda unos segundos y no debe cortarse.
@@ -4301,7 +4294,7 @@ END $$;
 --      solicitudes, sesiones y plazos se guardan en hora local.
 --   2. sp_tareas_programadas(): vence las solicitudes sin respuesta en 48 h
 --      y cierra las sesiones olvidadas. En Supabase la ejecuta pg_cron cada
---      5 minutos (antes lo hacia el servidor Node con setInterval).
+--      5 minutos.
 --   3. Los usuarios de ejemplo quedan solo como historial (nadie entra con
 --      ellos). sp_crear_administrador crea la cuenta del administrador.
 --   4. Seguridad: la web NUNCA lee las tablas directo. Todo pasa por la API
@@ -4369,10 +4362,9 @@ UPDATE usuario
 -- Crea la cuenta de un ADMINISTRADOR (personal UCB). Los estudiantes se
 -- registran solos en la pagina; el administrador NO, porque es otro tipo de
 -- usuario (la base no deja que alguien sea estudiante y administrador a la
--- vez). Se ejecuta en el SQL Editor de Supabase:
+-- vez). Uso:
 --   CALL tutormatch.sp_crear_administrador(
 --        'nombre.apellido@ucb.edu.bo', 'Nombres', 'Apellido', 'ADM-001', 'ClaveInicial1');
--- Despues de entrar la primera vez, cambia la contrasena con "Mi contrasena".
 CREATE OR REPLACE PROCEDURE sp_crear_administrador(
     p_correo varchar, p_nombres varchar, p_apellido varchar, p_codigo varchar,
     p_contrasena varchar, p_cargo varchar DEFAULT 'Administrador de TutorMatch')
@@ -4435,6 +4427,3 @@ END $$;
 
 
 COMMIT;
-
--- Listo. Revisa: Table Editor (esquema tutormatch) e Integrations -> Cron.
--- Despues: CALL tutormatch.sp_crear_administrador(...) y los estudiantes se registran en la pagina.

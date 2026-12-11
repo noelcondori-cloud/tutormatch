@@ -191,7 +191,7 @@ Cada pantalla tiene una etiqueta gris que nombra lo que usa:
 
 ## 8. La base de datos: un solo script
 
-Como en teatro-ucb, toda la base está en **un archivo**: [`supabase/schema.sql`](supabase/schema.sql). Se pega en el **SQL Editor** de Supabase y se pulsa **RUN** (o se ejecuta con `npm run bd`).
+Toda la base está en **un archivo**: [`supabase/schema.sql`](supabase/schema.sql). Se pega en el **SQL Editor** de Supabase y se pulsa **RUN** (o se ejecuta con `npm run bd`).
 
 | Parte | Contenido |
 |---|---|

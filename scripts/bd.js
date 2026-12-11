@@ -3,7 +3,7 @@
    (lo mismo que pegarlo en el SQL Editor de Supabase y pulsar RUN)
      npm run bd                      en Supabase (DATABASE_URL del .env)
      npm run bd -- --sin-internet    en tu PostgreSQL (LOCAL_DATABASE_URL)
-   OJO: cada vez BORRA los datos de TutorMatch y los crea limpios.
+   Cada ejecucion borra los datos de TutorMatch y los crea de nuevo.
    ===================================================================== */
 import fs from 'node:fs';
 import path from 'node:path';

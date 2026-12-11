@@ -1,7 +1,7 @@
 /* Lee el archivo .env (process.loadEnvFile viene con Node 22) y decide a que
    PostgreSQL conectarse:
      - normal:          DATABASE_URL        (Supabase)
-     - --sin-internet:  LOCAL_DATABASE_URL  (PostgreSQL instalado en tu compu)  */
+     - --sin-internet:  LOCAL_DATABASE_URL  (PostgreSQL local)  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ export function urlBaseDeDatos() {
   const nombre = SIN_INTERNET ? 'LOCAL_DATABASE_URL' : 'DATABASE_URL';
   const url = argBase ? argBase.slice(6) : (process.env[nombre] || '').trim();
   if (!url || url.includes('TU-CONTRASENA') || url.includes('[YOUR-PASSWORD]')) {
-    throw new Error(`Falta ${nombre} en el archivo .env (copia .env.example como .env y completalo; ver GUIA-CONFIGURACION.md, paso 3).`);
+    throw new Error(`Falta ${nombre} en el archivo .env (plantilla: .env.example).`);
   }
   return url;
 }

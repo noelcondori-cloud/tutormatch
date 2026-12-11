@@ -1,8 +1,5 @@
-# Publica la pagina en GitHub Pages cada vez que se sube un cambio a "main".
-# Configuracion (una sola vez), en el repositorio de GitHub:
-#   1. Settings -> Pages -> Source: "GitHub Actions"
-#   2. Settings -> Secrets and variables -> Actions -> pestana "Variables" -> New repository variable
-#      VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY (las mismas de tu .env)
+# Publica la pagina en GitHub Pages con cada cambio en "main".
+# Usa las variables del repositorio VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY.
 name: Publicar en GitHub Pages
 
 on:
